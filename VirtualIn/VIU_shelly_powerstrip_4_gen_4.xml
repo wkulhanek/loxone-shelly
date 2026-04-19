@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VirtualInUdp Title="Shelly Power Strip 4 Gen 4 UDP Status" Comment="" Address="" Port="50001">
+	<VirtualInUdpCmd Title="Dose 1 Status" Comment="" Check="&quot;switch:0&quot;:{&quot;id&quot;:0,&quot;output&quot;:\w" Signed="false" Analog="true" SourceValLow="102" DestValLow="0" SourceValHigh="116" DestValHigh="1" DefVal="0" MinVal="0" MaxVal="1" Unit="&lt;v.x&gt;" HintText=""/>
+	<VirtualInUdpCmd Title="Dose 2 Status" Comment="" Check="&quot;switch:1&quot;:{&quot;id&quot;:1,&quot;output&quot;:\w" Signed="false" Analog="true" SourceValLow="102" DestValLow="0" SourceValHigh="116" DestValHigh="1" DefVal="0" MinVal="0" MaxVal="1" Unit="&lt;v.x&gt;" HintText=""/>
+	<VirtualInUdpCmd Title="Dose 3 Status" Comment="" Check="&quot;switch:2&quot;:{&quot;id&quot;:2,&quot;output&quot;:\w" Signed="false" Analog="true" SourceValLow="102" DestValLow="0" SourceValHigh="116" DestValHigh="1" DefVal="0" MinVal="0" MaxVal="1" Unit="&lt;v.x&gt;" HintText=""/>
+	<VirtualInUdpCmd Title="Dose 4 Status" Comment="" Check="&quot;switch:3&quot;:{&quot;id&quot;:3,&quot;output&quot;:\w" Signed="false" Analog="true" SourceValLow="102" DestValLow="0" SourceValHigh="116" DestValHigh="1" DefVal="0" MinVal="0" MaxVal="1" Unit="&lt;v.x&gt;" HintText=""/>
+</VirtualInUdp>

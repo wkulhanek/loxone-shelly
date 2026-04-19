@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VirtualInUdp Title="Shelly Plug S Gen 3 UDP Status" Comment="" Address="" Port="50000">
+	<VirtualInUdpCmd Title="Status" Comment="" Check="&quot;output&quot;:\w" Signed="false" Analog="true" SourceValLow="102" DestValLow="0" SourceValHigh="116" DestValHigh="1" DefVal="0" MinVal="0" MaxVal="1" Unit="&lt;v.x&gt;" HintText=""/>
+</VirtualInUdp>

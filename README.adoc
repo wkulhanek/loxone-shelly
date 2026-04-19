@@ -1,0 +1,226 @@
+= Loxone Shelly Integration Templates
+:toc: macro
+:toclevels: 2
+:icons: font
+
+Loxone Virtual Input and Virtual Output templates for integrating Shelly devices via their HTTP and UDP RPC APIs.
+
+toc::[]
+
+== Supported Devices
+
+[cols="1,1,1"]
+|===
+| Device | Outlets | Templates
+
+| Shelly Plug S Gen 3
+| 1
+| 1 Virtual Output, 1 Virtual HTTP Input, 1 Virtual UDP Input
+
+| Shelly Power Strip 4 Gen 4
+| 4
+| 1 Virtual Output, 4 Virtual HTTP Inputs (one per outlet), 1 Virtual UDP Input
+|===
+
+== Features
+
+=== HTTP Polling (Virtual HTTP Inputs)
+
+Each outlet provides the following monitoring data (polled every 10 seconds):
+
+* *Leistung* (Power) — Watts
+* *Spannung* (Voltage) — Volts
+* *Strom* (Current) — Amperes
+* *Temperatur* (Temperature) — °C
+* *Frequenz* (Frequency) — Hz
+* *Energie Gesamt* (Total Energy) — Wh
+* *Status* (On/Off) — Boolean
+
+=== UDP Instant Notifications (Virtual UDP Inputs)
+
+When a switch is toggled outside of Loxone (via the Shelly app, physical button, or other automation), the HTTP polling templates only detect the change on the next 10-second cycle. The UDP templates solve this by using Shelly's built-in RPC UDP notification system to push state changes to Loxone immediately.
+
+Each UDP template provides:
+
+* *Status* (On/Off) — per outlet, updated instantly on state change
+
+=== Control (Virtual Outputs)
+
+Control commands per outlet:
+
+* Switch On
+* Switch Off
+
+== Repository Structure
+
+----
+VirtualIn/
+├── VI_shelly_plug_s_gen_3.xml                  # HTTP — Plug S Gen 3 status & energy
+├── VI_shelly_powerstrip_4_gen_4_plug_1.xml     # HTTP — Power Strip Outlet 1
+├── VI_shelly_powerstrip_4_gen_4_plug_2.xml     # HTTP — Power Strip Outlet 2
+├── VI_shelly_powerstrip_4_gen_4_plug_3.xml     # HTTP — Power Strip Outlet 3
+├── VI_shelly_powerstrip_4_gen_4_plug_4.xml     # HTTP — Power Strip Outlet 4
+├── VIU_shelly_plug_s_gen_3.xml                 # UDP — Plug S Gen 3 instant on/off
+└── VIU_shelly_powerstrip_4_gen_4.xml           # UDP — Power Strip instant on/off (all 4)
+
+VirtualOut/
+├── VO_shelly_plug_s_gen_3.xml                  # Plug S Gen 3 — switch control
+└── VO_shelly_powerstrip_4_gen_4.xml            # Power Strip — switch control (all 4 outlets)
+----
+
+== Import Instructions
+
+=== Prerequisites
+
+* Loxone Miniserver with Loxone Config version 15.0 or later
+* Shelly devices connected to your network with known IP addresses
+
+=== Importing Virtual Outputs
+
+. Open *Loxone Config* and connect to your Miniserver.
+. In the peripheral tree, right-click on *Virtual Outputs*.
+. Select *Import Virtual Output…*
+. Navigate to the `VirtualOut/` folder and select the template for your device.
+. Click *Open* to import.
+. Double-click the newly imported Virtual Output.
+. Change the *Address* field from `\http://192.168.6.XX` to the actual IP address of your Shelly device (e.g., `\http://192.168.6.42`).
+. Save the configuration.
+
+=== Importing Virtual HTTP Inputs
+
+. In the peripheral tree, right-click on *Virtual Inputs*.
+. Select *Import Virtual Input…*
+. Navigate to the `VirtualIn/` folder and select the `VI_` template for your device.
++
+NOTE: For the Shelly Power Strip 4 Gen 4, import all four `VI_shelly_powerstrip_4_gen_4_plug_[1-4].xml` files — one for each outlet.
+. Click *Open* to import.
+. Double-click the newly imported Virtual Input.
+. Change the IP address in the *Address* field to match your Shelly device.
+. Save the configuration.
+
+=== Importing Virtual UDP Inputs
+
+. In the peripheral tree, right-click on *Virtual Inputs*.
+. Select *Import Virtual Input…*
+. Navigate to the `VirtualIn/` folder and select the `VIU_` template for your device.
+. Click *Open* to import.
+. Double-click the newly imported Virtual UDP Input.
+. Adjust the *Port* if needed (defaults: `50000` for Plug S Gen 3, `50001` for Power Strip 4 Gen 4). Each Shelly device must use a unique port.
+. Save the configuration.
+
+=== Configuring Shelly Outbound UDP
+
+The Shelly device must be configured to send RPC notifications via UDP to the Loxone Miniserver. This can be done via the Shelly web UI or the RPC API.
+
+==== Option A: Via Shelly Web UI
+
+. Open the Shelly device's web interface (`\http://<shelly-ip>`).
+. Navigate to *Settings* → *RPC over UDP*.
+. Set the *Destination address* to `<miniserver-ip>:<port>` (e.g., `192.168.6.1:50000`).
+. Click *Save*.
+. Restart the Shelly device for the changes to take effect.
+
+==== Option B: Via RPC API (curl)
+
+For the *Shelly Plug S Gen 3* (using port 50000):
+
+[source,bash]
+----
+curl -s http://<shelly-ip>/rpc/Sys.SetConfig \
+  -d '{"config":{"rpc_udp":{"dst_addr":"<miniserver-ip>:50000","listen_port":null}}}'
+----
+
+For the *Shelly Power Strip 4 Gen 4* (using port 50001):
+
+[source,bash]
+----
+curl -s http://<shelly-ip>/rpc/Sys.SetConfig \
+  -d '{"config":{"rpc_udp":{"dst_addr":"<miniserver-ip>:50001","listen_port":null}}}'
+----
+
+After configuring, restart the device:
+
+[source,bash]
+----
+curl -s http://<shelly-ip>/rpc/Shelly.Reboot
+----
+
+TIP: Replace `<shelly-ip>` with the Shelly device's IP address and `<miniserver-ip>` with the Loxone Miniserver's IP address.
+
+=== Deploying to the Miniserver
+
+After importing all templates and updating the IP addresses:
+
+. Click *Save to Miniserver* (or press *Ctrl+S*) to upload the configuration.
+. The Miniserver will restart and begin communicating with the Shelly devices.
+
+== Usage
+
+=== Monitoring
+
+Once deployed, the Virtual Input commands appear under the imported Virtual Input in the peripheral tree. Each command provides a sensor value that you can connect to any Loxone function block (e.g., display on a visualization page, trigger automations based on power thresholds).
+
+=== Control
+
+The Virtual Output commands (Ein/Aus per outlet) can be connected to Loxone function blocks such as switches, timers, or automation logic. Sending a `1` activates "Ein" (On), sending a `0` activates "Aus" (Off).
+
+For the *Power Strip 4 Gen 4*, each outlet (Dose 1–4) is controlled independently through its own command pair within the single Virtual Output.
+
+=== Example: Power Monitoring Automation
+
+. Connect the *Leistung* (Power) output of a Virtual Input command to a *Threshold* function block.
+. Set upper/lower thresholds (e.g., alert when a device draws more than 500W).
+. Connect the threshold output to a notification or switch-off action.
+
+== Technical Details
+
+=== HTTP RPC API
+
+The HTTP templates use the Shelly Gen 3/Gen 4 HTTP RPC API:
+
+* *Status endpoint:* `GET /rpc/Switch.GetStatus?id=<outlet>`
+* *Control endpoint:* `POST /rpc/Switch.Set` with JSON body `{"id":<outlet>,"on":true|false}`
+
+Responses are parsed using regex-based extraction configured in the Virtual Input commands.
+
+=== UDP RPC Notifications
+
+When outbound UDP is enabled, the Shelly device sends `NotifyStatus` JSON-RPC messages to the configured destination whenever a switch changes state. The notification format is:
+
+[source,json]
+----
+{
+  "src": "shellyplugsg3-XXXXXXXXXXXX",
+  "dst": "user_1",
+  "method": "NotifyStatus",
+  "params": {
+    "ts": 1631186545.04,
+    "switch:0": {
+      "id": 0,
+      "output": true,
+      "source": "button"
+    }
+  }
+}
+----
+
+The Virtual UDP Input templates extract the `output` field from these notifications to provide instant on/off status updates.
+
+=== Default UDP Ports
+
+[cols="1,1"]
+|===
+| Device | Default Port
+
+| Shelly Plug S Gen 3
+| 50000
+
+| Shelly Power Strip 4 Gen 4
+| 50001
+|===
+
+Each Shelly device should use a unique port so that Loxone can distinguish incoming notifications per device.
+
+== License
+
+This project is provided as-is for use with Loxone home automation systems.
