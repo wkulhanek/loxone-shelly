@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VirtualOut HintText="" Title="Shelly Plug S Gen 3 " Comment="" Address="http://192.168.6.20" CmdInit="" CloseAfterSend="true" CmdSep=";">
+	<Info templateType="3" minVersion="17000331"/>
+	<VirtualOutCmd Title="Ein/Aus" Comment="" CmdOnMethod="POST" CmdOffMethod="POST" CmdOn="/rpc/Switch.Set" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;id&quot;:0,&quot;on&quot;:true}" CmdOff="/rpc/Switch.Set" CmdOffHTTP="Content-Type: application/json" CmdOffPost="{&quot;id&quot;:0,&quot;on&quot;:false}" CmdAnswer="" Analog="false" Repeat="10" RepeatRate="10" HintText=""/>
+</VirtualOut>
+

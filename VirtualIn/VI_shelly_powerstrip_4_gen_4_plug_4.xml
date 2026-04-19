@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VirtualInHttp HintText="" Title="Shelly Power Strip 4 Gen 4 Dose 4 Status" Comment="" Address="http://192.168.6.XX/rpc/Switch.GetStatus?id=3" PollingTime="10">
+	<Info templateType="2" minVersion="17000331"/>
+	<VirtualInHttpCmd Title="Leistung" Comment="" Check="&quot;apower&quot;:\v" Signed="true" Analog="true" SourceValLow="0" DestValLow="0" SourceValHigh="100" DestValHigh="100" DefVal="0" MinVal="-10000" MaxVal="10000" Unit="&lt;v.1&gt;W" HintText=""/>
+	<VirtualInHttpCmd Title="Spannung" Comment="" Check="&quot;voltage&quot;:\v" Signed="true" Analog="true" SourceValLow="0" DestValLow="0" SourceValHigh="100" DestValHigh="100" DefVal="0" MinVal="-10000" MaxVal="10000" Unit="&lt;v.1&gt;V" HintText=""/>
+	<VirtualInHttpCmd Title="Strom" Comment="" Check="&quot;current&quot;:\v" Signed="true" Analog="true" SourceValLow="0" DestValLow="0" SourceValHigh="100" DestValHigh="100" DefVal="0" MinVal="-10000" MaxVal="10000" Unit="&lt;v.1&gt;A" HintText=""/>
+	<VirtualInHttpCmd Title="Temperatur" Comment="" Check="&quot;tC&quot;:\v" Signed="true" Analog="true" SourceValLow="0" DestValLow="0" SourceValHigh="100" DestValHigh="100" DefVal="0" MinVal="-10000" MaxVal="10000" Unit="&lt;v.1&gt;C" HintText=""/>
+	<VirtualInHttpCmd Title="Frequenz" Comment="" Check="&quot;freq&quot;:\v" Signed="true" Analog="true" SourceValLow="0" DestValLow="0" SourceValHigh="100" DestValHigh="100" DefVal="0" MinVal="-10000" MaxVal="10000" Unit="&lt;v.1&gt;Hz" HintText=""/>
+	<VirtualInHttpCmd Title="Energie Gesamt" Comment="" Check="&quot;aenergy&quot;:{&quot;total&quot;:\v" Signed="true" Analog="true" SourceValLow="0" DestValLow="0" SourceValHigh="100" DestValHigh="100" DefVal="0" MinVal="-10000" MaxVal="10000" Unit="&lt;v.1&gt;Wh" HintText=""/>
+	<VirtualInHttpCmd Title="Status" Comment="" Check="&quot;output&quot;:\w" Signed="false" Analog="true" SourceValLow="102" DestValLow="0" SourceValHigh="116" DestValHigh="1" DefVal="0" MinVal="-10000" MaxVal="10000" Unit="&lt;v.x&gt;" HintText=""/>
+</VirtualInHttp>
